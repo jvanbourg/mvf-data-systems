@@ -56,7 +56,7 @@ shared_negatives:
 campaigns:
   - key: business
     name: "MVF | Business Consulting | Los Angeles"
-    monthly_budget_usd: 600
+    monthly_budget_usd: 900
     final_url: "https://www.mvfdatasystems.com/business-consulting/"
     final_url_suffix: "utm_source=google&utm_medium=cpc&utm_campaign=mvf-business-la&utm_term={keyword}&utm_content={creative}"
     negatives:
@@ -73,7 +73,7 @@ campaigns:
       values: ["Systems Diagnostic", "Data Reconciliation", "Reporting & Dashboards", "Systems Integration", "Process Improvement"]
     ad_groups:
       - name: "Business Systems & Operations"
-        max_cpc_usd: 5.00
+        max_cpc_usd: 16.00
         # Merged "Business Systems" and "Process & Operations" ad groups: at
         # ~$600/month a fourth ad group would not collect enough data.
         keywords:
@@ -96,7 +96,7 @@ campaigns:
                          "Senior consultant Marc Fertout works directly with owners, CFOs and COOs.",
                          "Systems diagnostics, reporting, integration and part-time systems leadership."]
       - name: "Reporting & Business Intelligence"
-        max_cpc_usd: 5.00
+        max_cpc_usd: 10.00
         keywords:
           exact: ["business intelligence consultant", "business intelligence consultant los angeles",
                   "power bi consultant", "power bi consultant los angeles", "management reporting consultant",
@@ -116,7 +116,7 @@ campaigns:
                          "Power BI, SQL and Python expertise from an independent senior data consultant.",
                          "Agreed KPI definitions, a clean data model and dashboards leadership can rely on."]
       - name: "Data & ERP Integration"
-        max_cpc_usd: 5.00
+        max_cpc_usd: 12.00
         # "ERP consultant" alone is left out: those searchers usually want a
         # vendor-certified implementation partner for a specific ERP.
         keywords:
@@ -139,7 +139,7 @@ campaigns:
 
   - key: healthcare
     name: "MVF | Healthcare IT | Los Angeles"
-    monthly_budget_usd: 400
+    monthly_budget_usd: 600
     final_url: "https://www.mvfdatasystems.com/healthcare-consulting/"
     final_url_suffix: "utm_source=google&utm_medium=cpc&utm_campaign=mvf-healthcare-la&utm_term={keyword}&utm_content={creative}"
     negatives:
@@ -156,7 +156,7 @@ campaigns:
       values: ["Interoperability Planning", "Data Governance", "Workflow Optimization", "Program Oversight", "Vendor Assessment"]
     ad_groups:
       - name: "Healthcare IT & Clinical Workflow"
-        max_cpc_usd: 6.00
+        max_cpc_usd: 15.00
         # Merged "Healthcare IT Consulting" and "Clinical Workflow
         # Optimization": workflow-consultant searches are low volume.
         keywords:
@@ -177,7 +177,7 @@ campaigns:
                          "Map clinical workflows and information flows before you select or change systems.",
                          "Request a free consultation. Remote, or on-site in Los Angeles and Orange County."]
       - name: "Health Informatics & Data"
-        max_cpc_usd: 6.00
+        max_cpc_usd: 12.00
         # "health informatics consultant" kept to EXACT only: the phrase
         # attracts heavy job-seeker and degree traffic.
         keywords:
@@ -198,7 +198,7 @@ campaigns:
                          "Make clinical indicators and reporting consistent across sites and care settings.",
                          "Request a free consultation with an independent health informatics consultant."]
       - name: "HL7 FHIR & Interoperability"
-        max_cpc_usd: 6.00
+        max_cpc_usd: 10.00
         # Bare "healthcare data integration" / "healthcare systems integration"
         # skew to integration-engine software buyers, so consultant/services
         # variants only.

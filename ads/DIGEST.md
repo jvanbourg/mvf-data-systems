@@ -1,0 +1,88 @@
+# MVF Google Ads — agent digest
+
+**Use this when the user asks how ads are doing, whether campaigns are live, spend, keywords, or leads.** Operational detail also lives in `ads/README.md` and `ads/campaigns.yaml`.
+
+## Who owns what
+
+| Role | Who |
+| --- | --- |
+| Client (site subject, receives consultation forms) | Marc Fertout |
+| Operator (site, ads, **pays the bill**) | Jonah (you) |
+| Google Ads account billing | Jonah’s Google account (not Marc’s) |
+
+Lead forms go to **marc.fertout@mvfdatasystems.com** via FormSubmit. Google Ads billing/alerts/notifications go to whoever administers the Ads account (Jonah). Conversion fires only after FormSubmit confirms delivery (`js/main.js`).
+
+## Account (setup completed 2026-11-18)
+
+- **Customer ID:** `774-692-0731` — account name “MVF Data Systems” (USD, America/Los_Angeles).
+- **Local config:** `ads/account.local.yaml` (gitignored).
+- **Campaign IDs:** Business `24497370893`, Healthcare `24497370698` (`ads/state.json`).
+- **Conversion tag on site:** `AW-18583552195`, label `xuiDCMDFkrsdEMOBqp1F5` (consultation form submit).
+- **API auth:** Application Default Credentials via `mvf-ads@serious-music-515223-b9.iam.gserviceaccount.com` (GCP project `serious-music-515223-b9`). Jonah’s Google account uses Advanced Protection, so gcloud impersonation is required. OAuth client: `~/.config/mvf/client_secret.json`.
+
+## Campaigns (as of last `status` check)
+
+| Campaign | YAML key | Monthly budget | Daily (avg) | Landing page | Max CPC (start) |
+| --- | --- | --- | --- | --- | --- |
+| MVF \| Business Consulting \| Los Angeles | `business` | $900 | $29.61/day | `/business-consulting/` | $10–16 by ad group |
+| MVF \| Healthcare IT \| Los Angeles | `healthcare` | $600 | $19.74/day | `/healthcare-consulting/` | $10–15 by ad group |
+
+**Targeting:** Google Search only (no Display / Search Partners), English, **Presence** in Los Angeles + Orange County counties, Manual CPC, exact + phrase keywords, shared negatives in `campaigns.yaml`.
+
+**Ad groups:** Business — Business Systems & Operations, Reporting & BI, Data & ERP Integration. Healthcare — Clinical Workflow, Health Informatics, HL7 FHIR & Interoperability.
+
+## Monitoring for Jonah
+
+- **Per lead (who):** FormSubmit CC to `jvb2007@gmail.com` via `leadNotifyEmail` in `js/site-config.js` (Marc remains primary recipient).
+- **Daily ads (clicks/cost/terms):** `ads/.venv/bin/python ads/mvf_ads.py email-report` with `ads/email.local.yaml` + `MVF_ADS_SMTP_PASSWORD`; optional launchd in `ads/launchd/`.
+
+## How to answer “how are the ads doing?”
+
+1. Run (from repo root):
+   ```bash
+   ads/.venv/bin/python ads/mvf_ads.py status
+   ads/.venv/bin/python ads/mvf_ads.py report --days 7
+   ```
+2. Summarize: enabled/paused, ad approval state, impressions/clicks/cost/conversions, top **search terms** (from `ads/reports/*_search_terms.csv`), wasted queries to negate.
+3. If `doctor` fails, say auth is broken and point to `ads/README.md` § Connecting — do not print tokens.
+
+**Snapshot 2026-11-19:** Both campaigns **ENABLED**; all ad groups **APPROVED**. Through **2026-11-18:** **0 impressions, 0 clicks, $0 spend** on both (typical first day or two after enable; `report` lags and may exclude “today”).
+
+**Snapshot 2026-11-20:** Both ENABLED, all ads APPROVED, billing APPROVED, landing pages 200. Through 2026-11-19: Healthcare 2 impressions (1 term: "healthcare technology consulting"), 0 clicks; Business 0 impressions. $0 spend total.
+
+**Change 2026-11-20 (approved by Jonah: "you can increase our spend per click… and our spend per day, up to you"):** Diagnostics showed most volume keywords BELOW_FIRST_PAGE_BID (e.g. business systems consultant ~$15, healthcare it consulting ~$14 vs $5–6 bids); many long-tail/LA-suffixed keywords RARELY_SERVED. Raised ad-group max CPC: Biz Systems & Ops $16, Reporting & BI $10, Data & ERP $12, HC IT & Clinical Workflow $15, Health Informatics $12, HL7 FHIR $10. Deliberately left out of reach: hl7 consultant (~$77), business intelligence consultant (~$37), power bi consultant (~$27). Budgets $600→$900 (business), $400→$600 (healthcare): ~$1,500/month total. New command: `mvf_ads.py set-bids [campaign] --i-approve-spend` pushes YAML bids. Review ~2026-11-27: search terms, CPCs paid, any leads; consider adding broader keywords for rarely-served ones.
+
+## What searchers match (plan, not yet observed traffic)
+
+Full keyword lists and RSA headlines/descriptions are in `ads/campaigns.yaml`. Summary:
+
+**Business (live when enabled):** e.g. business systems consultant, business process improvement consultant, business intelligence consultant, power bi consultant, data integration consultant, erp integration consultant (+ LA variants where defined). Negatives block jobs/training/CPA/tax/payroll/software-buyer intent.
+
+**Example SERP (business systems consultant LA):** sponsored link to `mvfdatasystems.com/business/systems` with rotating headlines like *Business Systems Consultant*, *Fix Disconnected Systems*, *Book a Free Consultation*; descriptions about diagnostics, ERP/inventory reconciliation, senior consultant; callouts (Free First Consultation, LA & Orange County); sitelinks to diagnostic, reporting, integration, about.
+
+**Healthcare:** healthcare IT consultant, health informatics consultant, HL7/FHIR/interoperability phrases — lands on `/healthcare-consulting/`. Same creative pattern; healthcare forms must keep no-PHI notice on site.
+
+After real traffic: trust **search terms report** over this plan.
+
+## Spend / control rules
+
+- **Do not** enable campaigns, raise budgets, or change bids without **explicit approval in the current conversation** (workspace rule).
+- Emergency stop: `ads/.venv/bin/python ads/mvf_ads.py pause all`
+- Enable (when approved): `enable business --i-approve-spend` / `enable healthcare --i-approve-spend`
+
+## Claude CLI session history (digest source)
+
+- **2026-11-18:** Site overhaul + ads tooling; campaigns created; conversion tag deployed; gcloud/Ads API connected.
+- **2026-11-18 evening:** User approved turning on **business**; wanted Marc to get **customer** emails only (forms → Marc; Ads admin → Jonah).
+- **2026-11-19 ~08:17:** Status check — business enabled; healthcare paused in that message; zero metrics through 11-18.
+- **Later 2026-11-19:** `status` shows **both** campaigns enabled (healthcare may have been enabled in UI or another session).
+
+## Still open (not ads metrics)
+
+- Marc confirms test form email arrived.
+- Which phone to publish: (213) 255-5304 vs (818) 693-7944 (currently no phone on site/ads).
+- Marc sign-off on sensitive facts removed from old site (case study figures, “30+ years”, named clients, etc.).
+
+## Update this file
+
+When spend or enablement changes materially, append a dated one-line note under **Snapshot** after running `status` + `report`.

@@ -121,6 +121,9 @@
         if (attribution[k]) data.set(k, attribution[k]);
       });
       data.set("page", window.location.pathname);
+      if (CFG.leadNotifyEmail) {
+        data.set("_cc", CFG.leadNotifyEmail);
+      }
       var txnId = "mvf-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
       data.set("request_id", txnId);
 

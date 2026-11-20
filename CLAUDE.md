@@ -19,5 +19,6 @@ Website and Google Ads for MVF Data Systems (Marc Fertout's consulting practice,
 
 ## Google Ads
 - Everything lives in `ads/`; see `ads/README.md`. Campaign definitions: `ads/campaigns.yaml`. Control: `ads/.venv/bin/python ads/mvf_ads.py <command>`.
+- **If the user asks how ads are doing (or live/spend/keywords/leads):** read `ads/DIGEST.md`, then run `mvf_ads.py status` and `mvf_ads.py report --days 7` and answer from fresh output plus the digest.
 - **Never enable campaigns, raise budgets, or change bids without explicit approval from the user in the current conversation.** Creating/updating in PAUSED state is fine.
 - Credentials live outside the repo (ADC via gcloud; `ads/google-ads.yaml` is gitignored). Never print or commit tokens.

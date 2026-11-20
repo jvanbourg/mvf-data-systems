@@ -12,3 +12,4 @@ ads/reports/
 *credentials*.json
 .env
 ads/account.local.yaml
+ads/email.local.yaml

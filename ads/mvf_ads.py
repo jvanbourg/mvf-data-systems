@@ -20,9 +20,11 @@ Build (always PAUSED, never duplicates)
 Day-to-day control
   status                 Campaign status, budgets, ad approvals
   report [--days N]      Performance by campaign / ad group / keyword / search term -> ads/reports/
+  email-report [--date YYYY-MM-DD]   Email yesterday's ads summary (ads/email.local.yaml + MVF_ADS_SMTP_PASSWORD)
   pause <business|healthcare|all>
   enable <business|healthcare> --i-approve-spend
   set-budget <business|healthcare> <monthly_usd> --i-approve-spend
+  set-bids [business|healthcare|all] --i-approve-spend   Push ad-group max CPCs from campaigns.yaml
 """
 from __future__ import annotations
 
@@ -33,8 +35,11 @@ import json
 import os
 import re
 import shutil
+import smtplib
+import ssl
 import sys
 import urllib.request
+from email.message import EmailMessage
 from pathlib import Path
 
 import yaml
@@ -52,6 +57,7 @@ LIMITS = dict(headline=30, description=90, path=15, sitelink_text=25, sitelink_d
 # --------------------------------------------------------------------------- spec
 
 LOCAL_PATH = HERE / "account.local.yaml"   # gitignored: customer ID stays out of the public repo
+EMAIL_CFG_PATH = HERE / "email.local.yaml"
 
 
 def load_spec() -> dict:
@@ -772,6 +778,42 @@ def cmd_set_budget(spec, args):
     return 0
 
 
+def cmd_set_bids(spec, args):
+    """Push each ad group's max_cpc_usd from campaigns.yaml to the account."""
+    if not args.i_approve_spend:
+        sys.exit("Refusing: bid changes affect spend. Re-run with --i-approve-spend.")
+    from google.api_core import protobuf_helpers
+    client = get_client(spec)
+    cid = customer_id(spec)
+    cur = {(r.campaign.name, r.ad_group.name): (r.ad_group.resource_name, r.ad_group.cpc_bid_micros)
+           for r in search(client, cid, "SELECT campaign.name, ad_group.resource_name, ad_group.name, ad_group.cpc_bid_micros "
+                           "FROM ad_group WHERE ad_group.status != 'REMOVED' AND campaign.status != 'REMOVED'")}
+    ops = []
+    for c in spec["campaigns"]:
+        if args.campaign not in ("all", c["key"]):
+            continue
+        for ag in c["ad_groups"]:
+            key = (c["name"], ag["name"])
+            if key not in cur:
+                print(f"{ag['name']}: not in account (run apply)")
+                continue
+            rn, old = cur[key]
+            want = int(round(ag["max_cpc_usd"] * 100)) * 10_000
+            if old == want:
+                print(f"{c['key']:10} {ag['name']}: ${old/1e6:.2f} (unchanged)")
+                continue
+            op = client.get_type("AdGroupOperation")
+            op.update.resource_name = rn
+            op.update.cpc_bid_micros = want
+            client.copy_from(op.update_mask, protobuf_helpers.field_mask(None, op.update._pb))
+            ops.append(op)
+            print(f"{c['key']:10} {ag['name']}: ${old/1e6:.2f} -> ${want/1e6:.2f}")
+    if ops:
+        client.get_service("AdGroupService").mutate_ad_groups(customer_id=cid, operations=ops)
+        print(f"Updated {len(ops)} ad group bid(s).")
+    return 0
+
+
 def cmd_report(spec, args):
     client = get_client(spec)
     cid = customer_id(spec)
@@ -829,6 +871,82 @@ def cmd_report(spec, args):
     return 0
 
 
+def load_email_cfg() -> dict:
+    if not EMAIL_CFG_PATH.exists():
+        sys.exit(f"Create {EMAIL_CFG_PATH.relative_to(ROOT)} (see ads/email.local.yaml.example).")
+    return yaml.safe_load(EMAIL_CFG_PATH.read_text()) or {}
+
+
+def send_smtp(cfg: dict, subject: str, body: str) -> None:
+    password = os.environ.get("MVF_ADS_SMTP_PASSWORD") or cfg.get("smtp_password") or ""
+    if not password:
+        sys.exit("Set MVF_ADS_SMTP_PASSWORD (Gmail app password) or smtp_password in ads/email.local.yaml.")
+    to = cfg.get("to")
+    if not to:
+        sys.exit("Set `to` in ads/email.local.yaml.")
+    msg = EmailMessage()
+    msg["Subject"] = subject
+    msg["From"] = cfg.get("from") or cfg.get("smtp_user") or to
+    msg["To"] = to if isinstance(to, str) else ", ".join(to)
+    msg.set_content(body)
+    host = cfg.get("smtp_host", "smtp.gmail.com")
+    port = int(cfg.get("smtp_port", 587))
+    user = cfg.get("smtp_user") or msg["From"]
+    ctx = ssl.create_default_context()
+    with smtplib.SMTP(host, port, timeout=60) as smtp:
+        smtp.starttls(context=ctx)
+        smtp.login(user, password)
+        smtp.send_message(msg)
+
+
+def cmd_email_report(spec, args):
+    cfg = load_email_cfg()
+    day = dt.date.fromisoformat(args.date) if args.date else dt.date.today() - dt.timedelta(days=1)
+    when = f"segments.date = '{day}'"
+    M = ("metrics.impressions, metrics.clicks, metrics.ctr, metrics.average_cpc, metrics.cost_micros, "
+         "metrics.conversions, metrics.conversions_from_interactions_rate, metrics.cost_per_conversion")
+    client = get_client(spec)
+    cid = customer_id(spec)
+    lines = [
+        f"MVF Data Systems — Google Ads for {day.isoformat()}",
+        "",
+        "Campaign totals (conversions = consultation forms submitted on the site):",
+        "",
+    ]
+    try:
+        for r in search(client, cid, f"SELECT campaign.name, campaign.status, {M} FROM campaign WHERE {when} AND campaign.status != 'REMOVED'"):
+            m = r.metrics
+            lines.append(
+                f"  {r.campaign.name} [{r.campaign.status.name}]: "
+                f"{m.impressions} impr, {m.clicks} clicks, {m.ctr:.1%} CTR, "
+                f"${m.cost_micros/1e6:.2f} cost, {m.conversions:.1f} conv"
+            )
+        lines += ["", "Top search terms (by clicks):", ""]
+        terms = []
+        for r in search(client, cid, f"SELECT campaign.name, search_term_view.search_term, {M} FROM search_term_view WHERE {when}"):
+            m = r.metrics
+            if m.clicks or m.impressions:
+                terms.append((int(m.clicks), r.search_term_view.search_term, r.campaign.name, m.impressions, m.cost_micros))
+        terms.sort(reverse=True)
+        if not terms:
+            lines.append("  (none yet)")
+        for clicks, term, camp, impr, cost in terms[:20]:
+            lines.append(f"  {clicks} clk / {impr} impr — {term!r} ({camp.split('|')[1].strip()}) ${cost/1e6:.2f}")
+    except Exception as ex:
+        sys.exit(explain_error(ex))
+    lines += [
+        "",
+        "Consultation requests (who): you get a separate email per form via FormSubmit CC when someone submits.",
+        "Full files: ads/.venv/bin/python ads/mvf_ads.py report --days 7",
+        "",
+    ]
+    body = "\n".join(lines)
+    subject = f"MVF Ads daily — {day.isoformat()}"
+    send_smtp(cfg, subject, body)
+    print(f"Sent {subject} to {cfg.get('to')}")
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -838,8 +956,10 @@ def main():
     p = sub.add_parser("conversion-setup"); p.add_argument("--validate-only", action="store_true")
     p = sub.add_parser("conversion-tag"); p.add_argument("--write", action="store_true")
     p = sub.add_parser("report"); p.add_argument("--days", type=int, default=30)
+    p = sub.add_parser("email-report"); p.add_argument("--date", help="Report day (default: yesterday, account TZ)")
     p = sub.add_parser("pause"); p.add_argument("campaign")
     p = sub.add_parser("enable"); p.add_argument("campaign"); p.add_argument("--i-approve-spend", action="store_true")
+    p = sub.add_parser("set-bids"); p.add_argument("campaign", nargs="?", default="all"); p.add_argument("--i-approve-spend", action="store_true")
     p = sub.add_parser("set-budget"); p.add_argument("campaign"); p.add_argument("monthly_usd", type=float); p.add_argument("--i-approve-spend", action="store_true")
     args = ap.parse_args()
     spec = load_spec()

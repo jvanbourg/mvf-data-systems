@@ -12,11 +12,13 @@
  *   bookingUrl    Scheduling link (Calendly, Google Calendar booking page…).
  *                 When set, "Schedule a call" buttons appear automatically.
  *   formEndpoint  Where consultation requests are delivered (FormSubmit).
+ *   leadNotifyEmail  Optional CC on each submitted lead (FormSubmit _cc).
  */
 window.MVF_CONFIG = {
   ga4Id: "",
   adsId: "AW-18583552195",
   adsLeadLabel: "xuiDCMDFkrsdEMOBqp1F",
   bookingUrl: "",
-  formEndpoint: "https://formsubmit.co/ajax/marc.fertout@mvfdatasystems.com"
+  formEndpoint: "https://formsubmit.co/ajax/marc.fertout@mvfdatasystems.com",
+  leadNotifyEmail: "jvb2007@gmail.com"
 };

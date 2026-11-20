@@ -7,6 +7,7 @@ PY=ads/.venv/bin/python
 $PY ads/mvf_ads.py doctor            # is everything connected?
 $PY ads/mvf_ads.py status            # campaigns, budgets, ad approvals
 $PY ads/mvf_ads.py report --days 7   # performance -> ads/reports/
+$PY ads/mvf_ads.py email-report      # email yesterday's summary (see ads/email.local.yaml.example)
 $PY ads/mvf_ads.py pause all         # emergency stop
 ```
 
@@ -73,6 +74,17 @@ If `research` reports insufficient access, use the UI: Google Ads → Tools → 
 4. Check `report --days 1` the next day.
 
 To stop: `$PY ads/mvf_ads.py pause all`. To change spend: `set-budget business 800 --i-approve-spend` (monthly USD).
+
+## Monitoring click-throughs and consultation leads
+
+Google Ads does **not** reveal who clicked; it only gives counts, search terms, and (after a form submit) conversion totals.
+
+| What you want | How |
+| --- | --- |
+| **Daily clicks / spend / search terms** | `mvf_ads.py email-report` (copy `email.local.yaml.example`, set a Gmail app password, optional launchd plist in `ads/launchd/`). Or in the Ads UI: **Reports → download/schedule** a daily performance email. |
+| **Who requested a consultation** | Each successful form posts to Marc; **FormSubmit CC** (`leadNotifyEmail` in `js/site-config.js`) sends Jonah the same lead email (name, email, message, UTM/gclid). Deploy site after changing that field. |
+
+Leads are the only source of identity. Clicks alone mean someone visited the site, not that they filled out the form.
 
 ## Conversion tracking
 

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.mvf.ads-daily-report</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/Jonahbelle/projects/mvf-data-systems/ads/.venv/bin/python</string>
+    <string>/Users/Jonahbelle/projects/mvf-data-systems/ads/mvf_ads.py</string>
+    <string>email-report</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>/Users/Jonahbelle/projects/mvf-data-systems</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>MVF_ADS_SMTP_PASSWORD</key>
+    <string>PASTE_GMAIL_APP_PASSWORD_HERE</string>
+  </dict>
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>7</integer>
+    <key>Minute</key>
+    <integer>0</integer>
+  </dict>
+  <key>StandardOutPath</key>
+  <string>/tmp/mvf-ads-daily-report.log</string>
+  <key>StandardErrorPath</key>
+  <string>/tmp/mvf-ads-daily-report.err</string>
+</dict>
+</plist>

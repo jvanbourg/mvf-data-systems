@@ -1,0 +1,14 @@
+# Copy to ads/email.local.yaml (gitignored). Used by: mvf_ads.py email-report
+#
+# Gmail: Google Account → Security → 2-Step Verification → App passwords → Mail.
+# Export the app password, then:
+#   export MVF_ADS_SMTP_PASSWORD='xxxx xxxx xxxx xxxx'
+#
+# Daily email (macOS launchd example: ads/launchd/com.mvf.ads-daily-report.plist.example)
+
+to: jvb2007@gmail.com
+from: jvb2007@gmail.com
+smtp_host: smtp.gmail.com
+smtp_port: 587
+smtp_user: jvb2007@gmail.com
+# smtp_password: only if you refuse to use the env var (not recommended)
