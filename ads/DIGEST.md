@@ -52,6 +52,10 @@ Lead forms go to **marc.fertout@mvfdatasystems.com** via FormSubmit. Google Ads 
 
 **Change 2026-11-20 (approved by Jonah: "you can increase our spend per click… and our spend per day, up to you"):** Diagnostics showed most volume keywords BELOW_FIRST_PAGE_BID (e.g. business systems consultant ~$15, healthcare it consulting ~$14 vs $5–6 bids); many long-tail/LA-suffixed keywords RARELY_SERVED. Raised ad-group max CPC: Biz Systems & Ops $16, Reporting & BI $10, Data & ERP $12, HC IT & Clinical Workflow $15, Health Informatics $12, HL7 FHIR $10. Deliberately left out of reach: hl7 consultant (~$77), business intelligence consultant (~$37), power bi consultant (~$27). Budgets $600→$900 (business), $400→$600 (healthcare): ~$1,500/month total. New command: `mvf_ads.py set-bids [campaign] --i-approve-spend` pushes YAML bids. Review ~2026-11-27: search terms, CPCs paid, any leads; consider adding broader keywords for rarely-served ones.
 
+**Snapshot 2026-11-22:** Both ENABLED, all ads APPROVED. 11-15→11-21: Business 14 impr / 1 click / $11.61 (kw "business systems integration"); Healthcare 33 impr / 0 clicks. 0 conversions. Search terms mostly off-intent (job seekers: "healthcare data analyst"; technical lookups: "hl7 pd1 segment", "fhir api documentation", "epic boost") — negatives proposed.
+
+**Change 2026-11-22 (approved by Jonah):** Added Healthcare campaign broad negatives: analyst, documentation, segment, api, epic, ehr, specialist (blocks job seekers, technical-doc lookups, US-EHR searches). No bid/budget change. Next review ~2026-11-27 as planned; broader matching only with approval.
+
 ## What searchers match (plan, not yet observed traffic)
 
 Full keyword lists and RSA headlines/descriptions are in `ads/campaigns.yaml`. Summary:

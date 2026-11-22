@@ -143,7 +143,12 @@ campaigns:
     final_url: "https://www.mvfdatasystems.com/healthcare-consulting/"
     final_url_suffix: "utm_source=google&utm_medium=cpc&utm_campaign=mvf-healthcare-la&utm_term={keyword}&utm_content={creative}"
     negatives:
-      broad: [nursing, nurse, medical coding, billing, coder, rcm, hipaa training, emr software, ehr software, epic certification]
+      # 2026-11-22: analyst..specialist added after search terms showed job
+      # seekers ("healthcare data analyst"), technical lookups ("hl7 pd1
+      # segment", "fhir api documentation", "epic boost") and US-EHR
+      # searches ("ehr consultant") that the site must not imply it serves.
+      broad: [nursing, nurse, medical coding, billing, coder, rcm, hipaa training, emr software, ehr software, epic certification,
+              analyst, documentation, segment, api, epic, ehr, specialist]
       phrase: ["health informatics degree", "health informatics salary", "health informatics jobs", "fhir tutorial", "hl7 certification"]
     sitelinks:
       - {text: "Interoperability & FHIR", d1: "HL7 v2 and FHIR planning", d2: "Terminology and data mapping", url: "https://www.mvfdatasystems.com/healthcare-consulting/interoperability/"}
