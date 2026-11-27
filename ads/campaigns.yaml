@@ -60,8 +60,12 @@ campaigns:
     final_url: "https://www.mvfdatasystems.com/business-consulting/"
     final_url_suffix: "utm_source=google&utm_medium=cpc&utm_campaign=mvf-business-la&utm_term={keyword}&utm_content={creative}"
     negatives:
-      broad: [accountant, accounting firm, bookkeeper, bookkeeping, cpa, tax, payroll]
-      phrase: ["erp software", "bi software", "power bi license", "power bi download", "sap jobs", "netsuite partner"]
+      # 2026-11-27: sap..bcg added after search terms showed ERP/software lookups
+      # ("erp system", "sap s 4hana", "edi", "odoo") and big-firm brand searches.
+      broad: [accountant, accounting firm, bookkeeper, bookkeeping, cpa, tax, payroll,
+              sap, s4hana, edi, odoo, syspro, epicor, mulesoft, accenture, mckinsey, bcg]
+      phrase: ["erp software", "bi software", "power bi license", "power bi download", "sap jobs", "netsuite partner",
+               "vertical vs horizontal"]
     sitelinks:
       - {text: "Systems Diagnostic", d1: "Find out what's broken", d2: "Written findings and roadmap", url: "https://www.mvfdatasystems.com/business-consulting/operations-diagnostic/"}
       - {text: "Reporting & BI", d1: "Reports you can trust", d2: "Power BI, SQL, automation", url: "https://www.mvfdatasystems.com/business-consulting/reporting-dashboards/"}
@@ -121,9 +125,12 @@ campaigns:
         # vendor-certified implementation partner for a specific ERP.
         keywords:
           exact: ["data integration consultant", "data reconciliation consultant", "erp integration consultant",
-                  "business systems integration services", "data integration consultant los angeles"]
+                  "business systems integration services", "data integration consultant los angeles",
+                  "business systems integration"]
+          # 2026-11-27: "business systems integration" moved phrase -> exact; phrase
+          # matched generic ERP lookups ("erp system", SAP, EDI) and was top spend.
           phrase: ["data integration consultant", "data reconciliation consultant", "erp integration consultant",
-                   "business systems integration", "system integration consultant"]
+                   "system integration consultant"]
         ad:
           path1: data
           path2: integration
@@ -148,7 +155,10 @@ campaigns:
       # segment", "fhir api documentation", "epic boost") and US-EHR
       # searches ("ehr consultant") that the site must not imply it serves.
       broad: [nursing, nurse, medical coding, billing, coder, rcm, hipaa training, emr software, ehr software, epic certification,
-              analyst, documentation, segment, api, epic, ehr, specialist]
+              analyst, documentation, segment, api, epic, ehr, specialist,
+              sidebench, hapi, mllp, developer, meaning, vs, standard, standards]
+      # 2026-11-27: sidebench..standards added (competitor brand, developer and
+      # definitional lookups: "hapi fhir", "mllp", "fhir developer", "fhir vs hl7").
       phrase: ["health informatics degree", "health informatics salary", "health informatics jobs", "fhir tutorial", "hl7 certification"]
     sitelinks:
       - {text: "Interoperability & FHIR", d1: "HL7 v2 and FHIR planning", d2: "Terminology and data mapping", url: "https://www.mvfdatasystems.com/healthcare-consulting/interoperability/"}

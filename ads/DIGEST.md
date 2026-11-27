@@ -56,6 +56,10 @@ Lead forms go to **marc.fertout@mvfdatasystems.com** via FormSubmit. Google Ads 
 
 **Change 2026-11-22 (approved by Jonah):** Added Healthcare campaign broad negatives: analyst, documentation, segment, api, epic, ehr, specialist (blocks job seekers, technical-doc lookups, US-EHR searches). No bid/budget change. Next review ~2026-11-27 as planned; broader matching only with approval.
 
+**Snapshot 2026-11-27:** Both ENABLED, all ads APPROVED. 11-20→11-26: Business 270 impr / 9 clicks / $114.00; Healthcare 267 impr / 10 clicks / $123.66. Total 19 clicks, $237.66, avg CPC ~$12.50, **0 conversions**. Spend driven by 5 keywords: business systems integration (phrase, $82, matches generic "erp system"/SAP/EDI lookups), healthcare it consulting ($74), healthcare interoperability services ($40), business process consultant ($32), healthcare data integration services ($10). Core "...consultant" keywords still ~0 impressions. Visible clicked terms mostly off-intent (sidebench competitor, mllp, hapi fhir, fhir developer, vertical vs horizontal integration); only "healthcare ai consulting" looks like a buyer. Proposed: more negatives; tighten business systems integration to exact.
+
+**Change 2026-11-27 (approved by Jonah):** Business broad negatives sap, s4hana, edi, odoo, syspro, epicor, mulesoft, accenture, mckinsey, bcg + phrase "vertical vs horizontal". Healthcare broad negatives sidebench, hapi, mllp, developer, meaning, vs, standard, standards. "business systems integration" switched phrase -> exact (phrase criterion removed via API; `apply` only adds). No bid/budget change. Next review ~2026-12-04: does business volume collapse without the phrase keyword?
+
 ## What searchers match (plan, not yet observed traffic)
 
 Full keyword lists and RSA headlines/descriptions are in `ads/campaigns.yaml`. Summary:
