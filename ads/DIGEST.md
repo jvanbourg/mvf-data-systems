@@ -17,7 +17,7 @@ Lead forms go to **marc.fertout@mvfdatasystems.com** via FormSubmit. Google Ads 
 - **Customer ID:** `774-692-0731` — account name “MVF Data Systems” (USD, America/Los_Angeles).
 - **Local config:** `ads/account.local.yaml` (gitignored).
 - **Campaign IDs:** Business `24497370893`, Healthcare `24497370698` (`ads/state.json`).
-- **Conversion tag on site:** `AW-18583552195`, label `xuiDCMDFkrsdEMOBqp1F5` (consultation form submit).
+- **Conversion tag on site:** `AW-18583552195`, label `xuiDCMDFkrsdEMOBqp1F` (consultation form submit).
 - **API auth:** Application Default Credentials via `mvf-ads@serious-music-515223-b9.iam.gserviceaccount.com` (GCP project `serious-music-515223-b9`). Jonah’s Google account uses Advanced Protection, so gcloud impersonation is required. OAuth client: `~/.config/mvf/client_secret.json`.
 
 ## Campaigns (as of last `status` check)
@@ -60,6 +60,14 @@ Lead forms go to **marc.fertout@mvfdatasystems.com** via FormSubmit. Google Ads 
 
 **Change 2026-11-27 (approved by Jonah):** Business broad negatives sap, s4hana, edi, odoo, syspro, epicor, mulesoft, accenture, mckinsey, bcg + phrase "vertical vs horizontal". Healthcare broad negatives sidebench, hapi, mllp, developer, meaning, vs, standard, standards. "business systems integration" switched phrase -> exact (phrase criterion removed via API; `apply` only adds). No bid/budget change. Next review ~2026-12-04: does business volume collapse without the phrase keyword?
 
+**Snapshot 2026-11-29:** Both ENABLED, all ads APPROVED. 11-22→11-28: Business 282 impr / 10 clicks / $128.03; Healthcare 294 impr / 12 clicks / $143.56 (total 22 clicks, $271.59, 0 conversions; all-time since 11-18: 23 clicks, $283.20). Post-11-27 (11-27→11-28): 4 clicks / $45.54 on Fri 11-27 and 0 clicks on Sat 11-28 (Thanksgiving weekend). Business clicks shifted to buyer keywords (`business operations consultant`, `business data analytics consultant`); Healthcare's 2 new clicks went to `snomed ct` ($19.90).
+
+**Change 2026-11-29 (approved by Jonah):** Added Healthcare broad negatives snomed, hipaa, pointclickcare, meditech, eclinicalworks + exact negative `[fhir]` (added `exact` negative support in `mvf_ads.py`). No bid/budget change; hold until ~2026-12-04 review after a full non-holiday workweek. *(Note: these 6 negatives were left uncommitted/unapplied until 2026-12-07.)*
+
+**Snapshot 2026-12-07:** Both campaigns ENABLED, all ads APPROVED. 11-30→12-06: Healthcare 197 impr / 12 clicks / $121.71; Business 212 impr / 7 clicks / $104.41 (total 19 clicks, $226.12, 0 conversions; all-time 11-18→12-07: Healthcare 570 impr / 27 clicks / $293.14, Business 514 impr / 18 clicks / $244.05, total 45 clicks / $537.19 / 0 conversions). Serving stopped at `2026-12-04 00:00` due to Google advertiser verification hold (API still showed ENABLED/SERVING); Jonah completed verification at `2026-12-07 15:14 PT` and account is verified. Business search terms improved after Nov 27 fix (`operational improvement consultants`, `manufacturing operations consulting`); Healthcare spend was still 88% HL7/FHIR/SNOMED lookups (`fhir` $29.64, `snomed ct` $19.42, `hl7 message types` $19.13, `hl7 and fhir` $9.91, `oru hl7` $9.74) driven by unapplied Nov 29 negatives and two phrase keywords. **Form audit:** `leadNotifyEmail` (`jvb2007@gmail.com`) was unpushed to `origin/main` since Nov 20; `formsubmit.co` returned **HTTP 521** (Cloudflare origin down) on 2026-12-07.
+
+**Change 2026-12-07 (approved by Jonah):** Applied all 6 pending Nov 29 Healthcare negatives + 18 new Healthcare broad negatives (`message`, `oru`, `adt`, `structure`, `specification`, `protocol`, `cloverleaf`, `mirth`, `healthlake`, `cms`, `qhin`, `datavant`, `mimic`, `labcorp`, `healtheintent`, `fhircast`, `iqvia`, `mcra`) + 5 Healthcare exact negatives (`[hl7]`, `[hl7 and fhir]`, `[hl7 fhir]`, `[fhir hl7]`, `[health level 7]`) + Business broad (`acumatica`, `eos`, `deloitte`, `pwc`, `ey`, `hotel`) and phrase (`"operations research"`, `"sage intacct"`, `"gas station"`) negatives. Switched `"healthcare interoperability services"` and `"healthcare data integration services"` from phrase → exact (old phrase criteria removed via API). Site: added pre-filled `mailto:marc.fertout@mvfdatasystems.com` error fallback in `js/main.js` for FormSubmit outages, exposed `window.gtag`, verified conversion tag (`AW-18583552195/xuiDCMDFkrsdEMOBqp1F`) via Playwright E2E, and pushed/deployed to `origin/main` (including `leadNotifyEmail` CC). **Next review 2026-12-14:** check 1 clean week of post-verification traffic, compare Business vs Healthcare buyer search terms & leads (consider pausing Healthcare or reallocating budget to Business if Healthcare still lacks buyer intent), and re-check `formsubmit.co` availability / migrate form backend if still unreliable.
+
 ## What searchers match (plan, not yet observed traffic)
 
 Full keyword lists and RSA headlines/descriptions are in `ads/campaigns.yaml`. Summary:
@@ -87,7 +95,8 @@ After real traffic: trust **search terms report** over this plan.
 
 ## Still open (not ads metrics)
 
-- Marc confirms test form email arrived.
+- **URGENT: FormSubmit outage / replacement:** `formsubmit.co` returned HTTP 521 on 2026-12-07 (pre-filled `mailto:` fallback is live, but migrate `formEndpoint` to Formspree, Web3Forms, or a small Cloud Run/Worker endpoint for reliable form submissions + Ads conversion tracking).
+- Marc confirms test form email arrived (and whether any untracked direct inquiries arrived since Nov 18).
 - Which phone to publish: (213) 255-5304 vs (818) 693-7944 (currently no phone on site/ads).
 - Marc sign-off on sensitive facts removed from old site (case study figures, “30+ years”, named clients, etc.).
 

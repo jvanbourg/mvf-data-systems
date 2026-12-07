@@ -62,10 +62,13 @@ campaigns:
     negatives:
       # 2026-11-27: sap..bcg added after search terms showed ERP/software lookups
       # ("erp system", "sap s 4hana", "edi", "odoo") and big-firm brand searches.
+      # 2026-12-07: acumatica..hotel + "operations research"/"sage intacct"/"gas station"
+      # added after 11-30..12-06 terms (operations research consulting $26, vendor/big-4 brands).
       broad: [accountant, accounting firm, bookkeeper, bookkeeping, cpa, tax, payroll,
-              sap, s4hana, edi, odoo, syspro, epicor, mulesoft, accenture, mckinsey, bcg]
+              sap, s4hana, edi, odoo, syspro, epicor, mulesoft, accenture, mckinsey, bcg,
+              acumatica, eos, deloitte, pwc, ey, hotel]
       phrase: ["erp software", "bi software", "power bi license", "power bi download", "sap jobs", "netsuite partner",
-               "vertical vs horizontal"]
+               "vertical vs horizontal", "operations research", "sage intacct", "gas station"]
     sitelinks:
       - {text: "Systems Diagnostic", d1: "Find out what's broken", d2: "Written findings and roadmap", url: "https://www.mvfdatasystems.com/business-consulting/operations-diagnostic/"}
       - {text: "Reporting & BI", d1: "Reports you can trust", d2: "Power BI, SQL, automation", url: "https://www.mvfdatasystems.com/business-consulting/reporting-dashboards/"}
@@ -156,10 +159,18 @@ campaigns:
       # searches ("ehr consultant") that the site must not imply it serves.
       broad: [nursing, nurse, medical coding, billing, coder, rcm, hipaa training, emr software, ehr software, epic certification,
               analyst, documentation, segment, api, epic, ehr, specialist,
-              sidebench, hapi, mllp, developer, meaning, vs, standard, standards]
+              sidebench, hapi, mllp, developer, meaning, vs, standard, standards,
+              snomed, hipaa, pointclickcare, meditech, eclinicalworks,
+              message, oru, adt, structure, specification, protocol, cloverleaf, mirth,
+              healthlake, cms, qhin, datavant, mimic, labcorp, healtheintent, fhircast, iqvia, mcra]
       # 2026-11-27: sidebench..standards added (competitor brand, developer and
       # definitional lookups: "hapi fhir", "mllp", "fhir developer", "fhir vs hl7").
+      # 2026-11-29: snomed..eclinicalworks + exact [fhir] added (snomed ct 2 clicks/$19.90,
+      # HIPAA compliance/regulatory lookups, US-EHR vendors, bare "fhir" 46 impr).
+      # 2026-12-07: message..mcra + exact [hl7 and fhir]/[hl7 fhir]/[fhir hl7]/[hl7]/[health level 7]
+      # added (11-30..12-06 spent $97.84 on fhir, snomed ct, hl7 message types, hl7 and fhir, oru hl7).
       phrase: ["health informatics degree", "health informatics salary", "health informatics jobs", "fhir tutorial", "hl7 certification"]
+      exact: ["fhir", "hl7", "hl7 and fhir", "hl7 fhir", "fhir hl7", "health level 7"]
     sitelinks:
       - {text: "Interoperability & FHIR", d1: "HL7 v2 and FHIR planning", d2: "Terminology and data mapping", url: "https://www.mvfdatasystems.com/healthcare-consulting/interoperability/"}
       - {text: "Clinical Workflows", d1: "Care pathway optimization", d2: "Requirements before software", url: "https://www.mvfdatasystems.com/healthcare-consulting/workflow-optimization/"}
@@ -218,11 +229,13 @@ campaigns:
         # skew to integration-engine software buyers, so consultant/services
         # variants only.
         keywords:
+          # 2026-12-07: "healthcare interoperability services" and "healthcare data integration services"
+          # moved phrase -> exact; phrase drove 88% of Healthcare spend ($107.29/wk) on HL7/FHIR lookups.
           exact: ["hl7 fhir consultant", "fhir integration consultant", "healthcare interoperability consultant",
-                  "hl7 consultant", "healthcare data integration consultant"]
+                  "hl7 consultant", "healthcare data integration consultant",
+                  "healthcare interoperability services", "healthcare data integration services"]
           phrase: ["hl7 fhir consultant", "fhir consultant", "fhir integration consultant", "healthcare interoperability consultant",
-                   "healthcare data integration consultant", "medical data integration consultant", "healthcare interoperability services",
-                   "healthcare data integration services"]
+                   "healthcare data integration consultant", "medical data integration consultant"]
         ad:
           path1: interop
           path2: hl7-fhir

@@ -321,7 +321,7 @@ def build_operations(client, cid, spec, snap, geo_rns, lang_rns):
                 cc.language.language_constant = lr
         negs = []
         for src in (spec["shared_negatives"], c.get("negatives", {})):
-            negs += [(t, "BROAD") for t in src.get("broad", [])] + [(t, "PHRASE") for t in src.get("phrase", [])]
+            negs += [(t, "BROAD") for t in src.get("broad", [])] + [(t, "PHRASE") for t in src.get("phrase", [])] + [(t, "EXACT") for t in src.get("exact", [])]
         for text, mt in dict.fromkeys(negs):
             if ("NEG", text.lower(), mt) not in have:
                 cc = b.op(f"  negative  [{mt.lower()}] {text}").campaign_criterion_operation.create

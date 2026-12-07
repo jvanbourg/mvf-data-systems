@@ -41,6 +41,7 @@
 
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
+  window.gtag = window.gtag || gtag;
 
   if (tagId) {
     var s = document.createElement("script");
@@ -154,7 +155,26 @@
         })
         .catch(function () {
           status.className = "form-status is-error";
-          status.textContent = "Sorry, something went wrong and your request was not sent. Please try again, or email marc.fertout@mvfdatasystems.com directly.";
+          status.textContent = "";
+          var subj = (data.get("_subject") || "Website inquiry") + " (" + practice + ")";
+          var lines = [];
+          ["name", "email", "company", "phone", "message"].forEach(function (k) {
+            var val = (data.get(k) || "").trim();
+            if (val) lines.push(k.charAt(0).toUpperCase() + k.slice(1) + ": " + val);
+          });
+          lines.push("Page: " + window.location.pathname);
+          var mailto = "mailto:marc.fertout@mvfdatasystems.com?subject=" +
+            encodeURIComponent(subj) + "&body=" + encodeURIComponent(lines.join("\n"));
+          status.appendChild(document.createTextNode(
+            "Sorry, our form service is temporarily unavailable. Please try again, or "
+          ));
+          var link = document.createElement("a");
+          link.href = mailto;
+          link.textContent = "send your message via email to marc.fertout@mvfdatasystems.com";
+          status.appendChild(link);
+          status.appendChild(document.createTextNode(" (your message is pre-filled)."));
+          status.setAttribute("tabindex", "-1");
+          status.focus();
         })
         .then(function () {
           sending = false;
